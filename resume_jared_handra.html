@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jared Handra - Resume</title>
+  <style>
+    @media print {
+      body { margin: 0; }
+      .no-print { display: none; }
+    }
+    
+    body {
+      font-family: 'Calibri', 'Arial', sans-serif;
+      line-height: 1.35;
+      color: #333;
+      max-width: 8.5in;
+      margin: 0 auto;
+      padding: 0.5in;
+      background: white;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #2e7d32;
+      padding-bottom: 8px;
+    }
+    
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #1a1a1a;
+    }
+    
+    .contact-info {
+      margin-top: 5px;
+      font-size: 10px;
+      color: #666;
+    }
+    
+    .summary {
+      margin: 12px 0;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+    
+    h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      color: #2e7d32;
+      border-bottom: 1px solid #2e7d32;
+      padding-bottom: 2px;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+    
+    .job, .project {
+      margin-bottom: 10px;
+    }
+    
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+    
+    .company {
+      font-weight: bold;
+      font-size: 11px;
+    }
+    
+    .role {
+      font-style: italic;
+      font-size: 10px;
+      color: #555;
+    }
+    
+    .dates {
+      font-size: 9px;
+      color: #666;
+    }
+    
+    ul {
+      margin: 3px 0;
+      padding-left: 18px;
+      font-size: 9.5px;
+    }
+    
+    li {
+      margin-bottom: 2px;
+    }
+    
+    .project-name {
+      font-weight: bold;
+      font-size: 11px;
+    }
+    
+    .tech-stack {
+      font-size: 9px;
+      color: #666;
+      font-style: italic;
+    }
+    
+    .print-button {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 24px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .print-button:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+  <button class="print-button no-print" onclick="window.print()">Print / Save as PDF</button>
+  
+  <div class="header">
+    <h1>JARED HANDRA</h1>
+    <div class="contact-info">
+      Cincinnati, Ohio • Software Engineer & Soccer Scout
+    </div>
+  </div>
+  
+  <div class="summary">
+    Staff Software Engineer at GE Aerospace with expertise in building modern Vue.js applications. Experienced in leading front-end architecture initiatives, mentoring teams, and driving technical strategy. Also serving as a freelance soccer scout for Lexington Sporting Club, specializing in domestic player analysis and team depth chart development.
+  </div>
+  
+  <h2>Professional Experience</h2>
+  
+  <div class="job">
+    <div class="job-header">
+      <div>
+        <div class="company">GE Aerospace</div>
+        <div class="role">Staff Software Engineer</div>
+      </div>
+      <div class="dates">November 2017 - Present</div>
+    </div>
+    <ul>
+      <li>Design and develop modern Vue.js applications for customer-facing platforms, collaborating closely with UX and business teams to deliver innovative solutions</li>
+      <li>Lead front-end architecture efforts, including shared component systems and framework migrations from legacy jQuery and Vue 2 to modern stacks</li>
+      <li>Mentor new team members and conduct technical interviews to support talent development and team growth</li>
+      <li>Contribute to an enterprise-wide design system built on Vuetify, promoting UI consistency and developer efficiency</li>
+      <li>Lead high-level software design discussions and AI strategies to incorporate emerging technologies into development processes</li>
+      <li>Provide technical guidance to teams modernizing applications and actively remedying security issues</li>
+      <li>Build tools that help fellow developers deploy software that is more efficient, effective, and consistent</li>
+      <li>Establish and foster a growing community of front-end developers by leading biweekly discussions that share best practices, collect input, solve problems, and drive strategy</li>
+    </ul>
+  </div>
+  
+  <div class="job">
+    <div class="job-header">
+      <div>
+        <div class="company">Sogeti</div>
+        <div class="role">Software Consultant</div>
+      </div>
+      <div class="dates">May 2016 - November 2017</div>
+    </div>
+    <ul>
+      <li><strong>GE Aviation:</strong> Collaborated with teams to design and implement web applications for efficient test data downloads; gained hands-on experience with Java, AngularJS, JavaScript, and jQuery; assisted in migrating services from JBoss Fuse to Spring Boot</li>
+      <li><strong>Cintas:</strong> Developed, deployed, and supported Microsoft Surface tablet rollout to enhance workplace productivity; regularly imaged and deployed employee workstations</li>
+    </ul>
+  </div>
+  
+  <div class="job">
+    <div class="job-header">
+      <div>
+        <div class="company">MedaCheck</div>
+        <div class="role">Software Engineer Co-Op</div>
+      </div>
+      <div class="dates">January 2015 - April 2016</div>
+    </div>
+    <ul>
+      <li>Released regular app updates with bug fixes, feature enhancements, and a full UI redesign</li>
+      <li>Led iOS development with an offshore team—defined requirements, managed workflows, and handled app store submission</li>
+      <li>Built automated test suites for MedaCheck's web platform and Android apps</li>
+      <li>Implemented Android app features including autocomplete search, UI improvements, and legacy API support</li>
+    </ul>
+  </div>
+  
+  <h2>Scouting & Soccer Analysis</h2>
+  
+  <div class="job">
+    <div class="job-header">
+      <div>
+        <div class="company">Lexington Sporting Club</div>
+        <div class="role">Domestic Scout</div>
+      </div>
+      <div class="dates">May 2024 - March 2026</div>
+    </div>
+    <ul>
+      <li>Conduct research and provide reports on players primarily in USL Championship and MLS Next Pro</li>
+      <li>Build comprehensive team depth charts for strategic planning</li>
+    </ul>
+  </div>
+  
+  <div class="job">
+    <div class="job-header">
+      <div>
+        <div class="company">Sports Interactive (SI)</div>
+        <div class="role">Assistant Researcher</div>
+      </div>
+      <div class="dates">January 2022 - Present</div>
+    </div>
+    <ul>
+      <li>Actively scout an MLS team, providing suggestions to player and team attributes that translate to game values</li>
+      <li>Update all aspects of team values including player metadata, team metadata, fan metadata, playing styles, and contract details</li>
+      <li>Develop deeper understanding of the MLS Salary Cap System</li>
+    </ul>
+  </div>
+  
+  <h2>Projects</h2>
+  
+  <div class="project">
+    <div class="project-name">Nuxt Material Icons</div>
+    <div class="tech-stack">Vue 3, Nuxt 3, Google Material Icons • Published January 2025</div>
+    <ul>
+      <li>Developed a Nuxt 3 module providing simple integration of Google Material Icons in Nuxt 3 applications</li>
+      <li>Published on NPM and available as open-source on GitHub</li>
+    </ul>
+  </div>
+  
+  <h2>Technical Skills</h2>
+  
+  <div style="font-size: 9.5px; margin-top: 8px;">
+    <strong>Languages & Frameworks:</strong> Vue.js (2 & 3), Nuxt 3, JavaScript, Java, AngularJS, jQuery, Spring Boot, Python<br>
+    <strong>Tools & Technologies:</strong> Vuetify, Design Systems, Component Architecture, Git, System Architecture, AWS<br>
+    <strong>Specializations:</strong> Front-End Architecture, UI/UX Development, Framework Migration, Technical Mentorship, AI Strategy
+  </div>
+</body>
+</html>
