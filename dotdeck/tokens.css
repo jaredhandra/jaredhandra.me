@@ -1,0 +1,70 @@
+/* Dotdeck — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --bg: #0f0d0a;
+  --surface: #17140f;
+  --surface-raised: #221d16;
+  --line: #352e24;
+  --line-strong: #7d6f57;
+  --ink: #ecdfc2;
+  --ink-muted: #a3967a;
+  --ink-faint: #5e5545;
+  --on-ink: #0f0d0a;
+  --signal: #ff6a3d;
+  --on-signal: #0f0d0a;
+  --holo: #c3a6ff;
+  --on-holo: #0f0d0a;
+  --amber: #f2a93b;
+  --gain: #7fc8c0;
+  --loss: var(--signal);
+  --focus: var(--ink);
+  --scrim: rgba(8, 6, 4, 0.74);
+  --shadow-sheet: 0 -1px 0 #352e24;
+}
+[data-theme="light"] {
+  --bg: #f3ead8;
+  --surface: #fbf6ea;
+  --surface-raised: #e9dec6;
+  --line: #d4c6a8;
+  --line-strong: #8c7b5c;
+  --ink: #1c160d;
+  --ink-muted: #5e5240;
+  --ink-faint: #ab9d80;
+  --on-ink: #fbf6ea;
+  --signal: #b8401a;
+  --on-signal: #ffffff;
+  --holo: #5b3fc4;
+  --on-holo: #ffffff;
+  --amber: #7d5100;
+  --gain: #1e6f68;
+  --loss: var(--signal);
+  --focus: var(--ink);
+  --scrim: rgba(28, 22, 13, 0.48);
+  --shadow-sheet: 0 -8px 24px rgba(28, 22, 13, 0.12);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 4px;
+  --radius-card: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --font-matrix: Doto, "Geist Mono", ui-monospace, monospace;
+  --font-sans: Geist, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
+}
+.display-xl { font-family: var(--font-matrix); font-size: 56px; line-height: 56px; font-weight: 800; letter-spacing: -0.01em; }
+.display-l { font-family: var(--font-matrix); font-size: 40px; line-height: 40px; font-weight: 800; }
+.display-m { font-family: var(--font-matrix); font-size: 28px; line-height: 30px; font-weight: 800; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.body-s { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.price { font-family: var(--font-mono); font-size: 17px; line-height: 22px; font-weight: 500; }
+.label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; }
+.meta { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 400; }

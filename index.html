@@ -1,144 +1,165 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Jared Handra, Software Engineer in Cincinnati, Ohio">
   <title>Jared Handra</title>
+  <link rel="stylesheet" href="./dotdeck/tokens.css">
+  <link rel="stylesheet" href="./dotdeck/dotdeck.css">
   <link rel="stylesheet" href="./style.css">
+  <script>
+    (function () {
+      var mq = matchMedia("(prefers-color-scheme: light)");
+      var set = function () { document.documentElement.dataset.theme = mq.matches ? "light" : "dark"; };
+      set(); mq.addEventListener("change", set);
+    })();
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="wordmark" href="./">jaredhandra.me</a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#scouting">Scouting</a>
-      <a href="./resume_jared_handra.html">Resume</a>
-      <a href="https://github.com/jaredhandra">GitHub</a>
-      <a href="https://www.linkedin.com/in/jaredhandra/">LinkedIn</a>
+  <header class="bar">
+    <a class="dd-label bar-mark" href="./">jaredhandra.me</a>
+    <nav class="bar-nav" aria-label="Sections">
+      <a class="dd-label" href="#work">Work</a>
+      <a class="dd-label" href="#scouting">Scouting</a>
+      <a class="dd-label" href="#details">Details</a>
+      <a class="dd-label" href="./resume_jared_handra.html">Resume</a>
     </nav>
   </header>
 
-  <div class="profile">
-    <aside>
-      <h1>Jared Handra</h1>
-      <div class="id">
-        <img src="./img/face.png" alt="Jared Handra" width="130" height="130">
-        <p>
-          Cincinnati, OHIO<br>
-          United States<br>
-          <span class="online">Online Now!</span>
-        </p>
+  <main class="page">
+    <section class="hero">
+      <img class="face" src="./img/face.png" alt="Jared Handra" width="160" height="160">
+      <div class="hero-text">
+        <h1 class="display-l">Jared Handra</h1>
+        <p class="body">Senior Staff Data &amp; Information Architect at GE Aerospace. I build front-end systems, and I scout soccer players on the side.</p>
+        <div class="tags">
+          <span class="dd-tag dd-tag-amber">GE Aerospace</span>
+          <span class="dd-tag dd-tag-holo">Football Manager</span>
+          <span class="dd-tag">Cincinnati, OH</span>
+        </div>
+        <div class="actions">
+          <a class="dd-btn dd-btn-primary" href="mailto:jared.handra@gmail.com">Send message</a>
+          <a class="dd-btn dd-btn-secondary" href="./resume_jared_handra.html">Resume</a>
+          <a class="dd-btn dd-btn-secondary" href="https://github.com/jaredhandra">GitHub</a>
+          <a class="dd-btn dd-btn-secondary" href="https://www.linkedin.com/in/jaredhandra/">LinkedIn</a>
+        </div>
       </div>
+    </section>
 
-      <section class="box">
-        <h2>Contacting Jared</h2>
-        <div class="contact">
-          <a href="mailto:jared.handra@gmail.com">Send Message</a>
-          <a href="./resume_jared_handra.html">View Resume</a>
-          <a href="https://github.com/jaredhandra">GitHub</a>
-          <a href="https://www.linkedin.com/in/jaredhandra/">LinkedIn</a>
-        </div>
-      </section>
+    <section class="about">
+      <h2 class="dd-label">About</h2>
+      <p class="body">
+        Before my current role I spent years at GE Aerospace building Vue web applications.
+        Outside of work I do soccer research for Football Manager, and I've scouted for
+        Lexington Sporting Club and edited player data for EA Sports FC.
+      </p>
+    </section>
 
-      <section class="box">
-        <h2>MySpace URL:</h2>
-        <p class="url">http://www.jaredhandra.me</p>
-      </section>
+    <section id="work" class="group">
+      <h2 class="dd-label">Work</h2>
 
-      <section class="box">
-        <h2>Jared's Details</h2>
-        <table class="details">
-          <tr><th>Occupation:</th><td>Senior Staff Data &amp; Information Architect, GE Aerospace</td></tr>
-          <tr><th>Education:</th><td>University of Cincinnati, Information Technology, 2010&ndash;2016</td></tr>
-          <tr><th>Certs:</th><td>AFCAS Football Fundamentals &amp; Talent ID, Level 1 (2024)</td></tr>
-          <tr><th>Projects:</th><td>Nuxt Material Icons, a Nuxt 3 module for Google Material Icons (<a href="https://www.npmjs.com/package/nuxt-material-icons">npm</a> &middot; <a href="https://github.com/jaredhandra/nuxt-material-icons">source</a>)</td></tr>
-        </table>
-      </section>
-    </aside>
+      <article class="role">
+        <header>
+          <h3 class="title">GE Aerospace</h3>
+          <span class="dd-meta">2017 · now</span>
+        </header>
+        <ol class="ladder dd-meta">
+          <li><span class="dd-tag dd-tag-solid dd-tag-amber">Now</span> Senior Staff Data &amp; Information Architect · 2026</li>
+          <li>Staff Software Engineer · 2022 &ndash; 2026</li>
+          <li>Senior Software Engineer · 2019 &ndash; 2022</li>
+          <li>Software Engineer · 2017 &ndash; 2019</li>
+        </ol>
+        <ul class="body-s">
+          <li>Design and develop modern Vue.js applications for customer-facing platforms, working closely with UX and business teams.</li>
+          <li>Lead front-end architecture efforts, including shared component systems and migrations from legacy jQuery and Vue 2 to modern stacks.</li>
+          <li>Mentor new team members and conduct technical interviews.</li>
+          <li>Contribute to an enterprise-wide design system built on Vuetify.</li>
+          <li>Lead high-level software design discussions and AI strategy for our development processes.</li>
+          <li>Help teams modernize their applications and fix security issues.</li>
+          <li>Build tools that help other developers deploy software more consistently.</li>
+          <li>Run a biweekly front-end community meetup to share best practices, solve problems, and set direction.</li>
+          <li>Earlier on: rewrote services from JBoss Fuse to Spring Boot, moved Backbase front ends to Vue, and served as the team's release manager.</li>
+        </ul>
+      </article>
 
-    <main>
-      <p class="network">Jared is in your extended network</p>
+      <article class="role">
+        <header>
+          <h3 class="title">Sogeti</h3>
+          <span class="dd-meta">2016 · 2017</span>
+        </header>
+        <p class="dd-meta">Software Consultant</p>
+        <ul class="body-s">
+          <li>GE Aviation: built a web app for downloading test data with Java, AngularJS, and jQuery, and helped migrate services from JBoss Fuse to Spring Boot.</li>
+          <li>Cintas: developed, deployed, and supported a Microsoft Surface tablet rollout, and imaged employee workstations.</li>
+        </ul>
+      </article>
 
-      <section class="blurb">
-        <h2>About me:</h2>
-        <div class="in">
-          <p>
-            I'm a Senior Staff Data &amp; Information Architect at GE Aerospace. Before that I spent
-            years there building Vue web applications. Outside of work I do soccer research for
-            Football Manager, and I've scouted for Lexington Sporting Club and edited player data for EA Sports FC.
-          </p>
-        </div>
-      </section>
+      <article class="role">
+        <header>
+          <h3 class="title">MedaCheck</h3>
+          <span class="dd-meta">2015 · 2016</span>
+        </header>
+        <p class="dd-meta">Software Engineer Co-Op</p>
+        <ul class="body-s">
+          <li>Shipped regular app updates, including a full UI redesign.</li>
+          <li>Led iOS development with an offshore team, from requirements through App Store submission.</li>
+          <li>Built automated test suites for the web platform and Android apps.</li>
+          <li>Implemented Android features like autocomplete search and legacy API support.</li>
+        </ul>
+      </article>
+    </section>
 
-      <section class="blurb" id="work">
-        <h2>Work:</h2>
-        <div class="in">
-          <h3>GE Aerospace &middot; 2017 &ndash; now</h3>
-          <p>
-            Senior Staff Data &amp; Information Architect (2026 &ndash; now) &middot;
-            Staff Software Engineer (2022 &ndash; 2026) &middot;
-            Senior Software Engineer (2019 &ndash; 2022) &middot;
-            Software Engineer (2017 &ndash; 2019)
-          </p>
-          <ul>
-            <li>Design and develop modern Vue.js applications for customer-facing platforms, working closely with UX and business teams.</li>
-            <li>Lead front-end architecture efforts, including shared component systems and migrations from legacy jQuery and Vue 2 to modern stacks.</li>
-            <li>Mentor new team members and conduct technical interviews.</li>
-            <li>Contribute to an enterprise-wide design system built on Vuetify.</li>
-            <li>Lead high-level software design discussions and AI strategy for our development processes.</li>
-            <li>Help teams modernize their applications and fix security issues.</li>
-            <li>Build tools that help other developers deploy software more consistently.</li>
-            <li>Run a biweekly front-end community meetup to share best practices, solve problems, and set direction.</li>
-            <li>Earlier on: rewrote services from JBoss Fuse to Spring Boot, moved Backbase front ends to Vue, and served as the team's release manager.</li>
-          </ul>
+    <section id="scouting" class="group">
+      <h2 class="dd-label">Scouting</h2>
 
-          <h3>Sogeti &middot; 2016 &ndash; 2017</h3>
-          <p>Software Consultant</p>
-          <ul>
-            <li>GE Aviation: built a web app for downloading test data with Java, AngularJS, and jQuery, and helped migrate services from JBoss Fuse to Spring Boot.</li>
-            <li>Cintas: developed, deployed, and supported a Microsoft Surface tablet rollout, and imaged employee workstations.</li>
-          </ul>
+      <article class="role">
+        <header>
+          <h3 class="title">Sports Interactive</h3>
+          <span class="dd-meta">2022 · now</span>
+        </header>
+        <p class="dd-meta">Assistant Researcher, MLS (Football Manager)</p>
+        <ul class="body-s">
+          <li>Scout an MLS team and suggest the player and team attributes that become in-game values.</li>
+          <li>Maintain player, team, and fan metadata, playing styles, and contract details.</li>
+        </ul>
+      </article>
 
-          <h3>MedaCheck &middot; 2015 &ndash; 2016</h3>
-          <p>Software Engineer Co-Op</p>
-          <ul>
-            <li>Shipped regular app updates, including a full UI redesign.</li>
-            <li>Led iOS development with an offshore team, from requirements through App Store submission.</li>
-            <li>Built automated test suites for the web platform and Android apps.</li>
-            <li>Implemented Android features like autocomplete search and legacy API support.</li>
-          </ul>
-        </div>
-      </section>
+      <article class="role">
+        <header>
+          <h3 class="title">EA Sports</h3>
+          <span class="dd-meta">2025 · 2026</span>
+        </header>
+        <p class="dd-meta">Player Database Editor, EA Sports FC 26 (contract)</p>
+        <ul class="body-s">
+          <li>Reviewed player abilities and kept team data up to date.</li>
+          <li>Analyzed team shapes and tactics and translated them into EA Sports FC's system.</li>
+        </ul>
+      </article>
 
-      <section class="blurb" id="scouting">
-        <h2>Scouting:</h2>
-        <div class="in">
-          <h3>Sports Interactive &middot; 2022 &ndash; now</h3>
-          <p>Assistant Researcher, MLS (Football Manager)</p>
-          <ul>
-            <li>Scout an MLS team and suggest the player and team attributes that become in-game values.</li>
-            <li>Maintain player, team, and fan metadata, playing styles, and contract details.</li>
-          </ul>
+      <article class="role">
+        <header>
+          <h3 class="title">Lexington Sporting Club</h3>
+          <span class="dd-meta">2024 · 2026</span>
+        </header>
+        <p class="dd-meta">Domestic Scout</p>
+        <ul class="body-s">
+          <li>Researched and wrote reports on players, mainly in the USL Championship and MLS Next Pro.</li>
+          <li>Built team depth charts.</li>
+        </ul>
+      </article>
+    </section>
 
-          <h3>EA Sports &middot; 2025 &ndash; 2026</h3>
-          <p>Player Database Editor, EA Sports FC 26 (contract)</p>
-          <ul>
-            <li>Reviewed player abilities and kept team data up to date.</li>
-            <li>Analyzed team shapes and tactics and translated them into EA Sports FC's system.</li>
-          </ul>
+    <section id="details" class="group">
+      <h2 class="dd-label">Details</h2>
+      <dl class="facts">
+        <div><dt class="dd-label">Education</dt><dd class="body-s">University of Cincinnati, Information Technology · 2010 &ndash; 2016</dd></div>
+        <div><dt class="dd-label">Cert</dt><dd class="body-s">AFCAS Football Fundamentals &amp; Talent ID, Level 1 · 2024</dd></div>
+        <div><dt class="dd-label">Project</dt><dd class="body-s">Nuxt Material Icons, a Nuxt 3 module for Google Material Icons · <a class="dd-link" href="https://www.npmjs.com/package/nuxt-material-icons">npm</a> · <a class="dd-link" href="https://github.com/jaredhandra/nuxt-material-icons">source</a></dd></div>
+      </dl>
+    </section>
+  </main>
 
-          <h3>Lexington Sporting Club &middot; 2024 &ndash; 2026</h3>
-          <p>Domestic Scout</p>
-          <ul>
-            <li>Researched and wrote reports on players, mainly in the USL Championship and MLS Next Pro.</li>
-            <li>Built team depth charts.</li>
-          </ul>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <footer>Last updated September 2026</footer>
+  <footer class="foot dd-meta">Last updated December 2026</footer>
 </body>
 </html>
