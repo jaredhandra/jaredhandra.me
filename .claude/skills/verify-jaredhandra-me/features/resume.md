@@ -1,6 +1,6 @@
 # Resume page
 
-Standalone printable page, forced light theme, Dotdeck tokens.
+Standalone printable page, follows OS theme (prints light), Printroom tokens.
 
 ## Sub-features
 Print / Save as PDF button (hidden in print), summary, experience, scouting, projects, education, skills.

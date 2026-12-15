@@ -1,6 +1,6 @@
 # Responsive layout
 
-Hero stacks under 600px; facts become single column.
+Hero stacks under 760px; facts become single column.
 
 ## Sub-features
 375 (mobile), 768, 1024+, content capped at 880px.

@@ -4,53 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jared Handra - Resume</title>
-  <link rel="stylesheet" href="./dotdeck/tokens.css">
-  <link rel="stylesheet" href="./dotdeck/dotdeck.css">
-  <style>
-    body { max-width: 8.5in; margin: 0 auto; padding: 0.5in; background: var(--bg); color: var(--ink); line-height: 1.35; }
-    h1, h2 { margin: 0; }
-    .header { text-align: center; margin-bottom: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
-    h1 { font-family: var(--font-matrix); font-size: 32px; line-height: 34px; font-weight: 800; }
-    .contact-info { margin-top: 5px; font: 400 11px/16px var(--font-mono); color: var(--ink-muted); }
-    .summary { margin: 12px 0; font-size: 11px; line-height: 1.45; }
-    h2 { font: 500 12px/16px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--line-strong); padding-bottom: 3px; margin-top: 16px; margin-bottom: 8px; }
-    .job, .project { margin-bottom: 10px; }
-    .job-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 2px; }
-    .company, .project-name { font-weight: 600; font-size: 12px; }
-    .role { font-size: 10.5px; color: var(--ink-muted); }
-    .dates { font: 400 10px/14px var(--font-mono); color: var(--ink-muted); white-space: nowrap; }
-    ul { margin: 3px 0; padding-left: 18px; font-size: 10.5px; }
-    li { margin-bottom: 2px; }
-    .tech-stack { font: 400 10px/14px var(--font-mono); color: var(--ink-muted); }
-    .print-button { position: fixed; top: 20px; right: 20px; z-index: 1; }
-    @media print { body { margin: 0; } .no-print { display: none; } }
-  </style>
+  <link rel="stylesheet" href="./printroom/tokens.css">
+  <link rel="stylesheet" href="./printroom/printroom.css">
+  <link rel="stylesheet" href="./style.css">
+  <script>
+    (function () {
+      var mq = matchMedia("(prefers-color-scheme: dark)");
+      var set = function () { document.documentElement.dataset.theme = mq.matches ? "dark" : "light"; };
+      set(); mq.addEventListener("change", set);
+    })();
+  </script>
 </head>
-<body>
-  <button class="print-button no-print dd-btn dd-btn-primary dd-btn-sm" onclick="window.print()">Print / Save as PDF</button>
-  
-  <div class="header">
-    <h1>JARED HANDRA</h1>
-    <div class="contact-info">
-      Cincinnati, Ohio • jared.handra@gmail.com • linkedin.com/in/jaredhandra
-    </div>
-  </div>
-  
-  <div class="summary">
+<body class="resume">
+<div class="page">
+  <aside class="who">
+    <figure class="pr-plate face"><img src="./img/face-halftone.png" alt="Halftone portrait of Jared Handra" width="216" height="216"></figure>
+    <h1 class="display">Jared Handra</h1>
+    <ul class="contact body">
+      <li>Cincinnati, Ohio</li>
+      <li><a href="mailto:jared.handra@gmail.com">jared.handra@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/jaredhandra/">linkedin.com/in/jaredhandra</a></li>
+    </ul>
+    <div class="no-print"><button class="pr-btn pr-btn-accent" onclick="window.print()">Print / Save as PDF</button> <a class="pr-btn" href="./">Home</a></div>
+  </aside>
+  <main>
+  <div class="summary reading">
     Senior Staff Data &amp; Information Architect at GE Aerospace, with nearly nine years at the company building modern Vue.js applications, leading front-end architecture, mentoring engineers, and driving technical strategy. Also a soccer researcher for Football Manager, with past work as a domestic scout for Lexington Sporting Club and a player database editor for EA Sports FC 26.
   </div>
-  
-  <h2>Professional Experience</h2>
-  
+  <h2 class="pr-section">Professional Experience</h2>
   <div class="job">
     <div class="job-header">
       <div>
-        <div class="company">GE Aerospace</div>
-        <div class="role">Senior Staff Data &amp; Information Architect (June 2026 - Present) • Staff Software Engineer (Dec 2022 - June 2026) • Senior Software Engineer (July 2019 - Dec 2022) • Software Engineer (Dec 2017 - July 2019)</div>
+        <div class="company title">GE Aerospace</div>
+        <ol class="pr-thread"><li><span>Senior Staff Data &amp; Information Architect</span><time>June 2026 to Present</time></li><li><span>Staff Software Engineer</span><time>Dec 2022 to June 2026</time></li><li><span>Senior Software Engineer</span><time>July 2019 to Dec 2022</time></li><li><span>Software Engineer</span><time>Dec 2017 to July 2019</time></li></ol>
       </div>
-      <div class="dates">December 2017 - Present</div>
+      <div class="dates pr-meta">December 2017 to Present</div>
     </div>
-    <ul>
+    <ul class="body">
       <li>Design and develop modern Vue.js applications for customer-facing platforms, collaborating closely with UX and business teams to deliver innovative solutions</li>
       <li>Lead front-end architecture efforts, including shared component systems and framework migrations from legacy jQuery and Vue 2 to modern stacks</li>
       <li>Mentor new team members and conduct technical interviews to support talent development and team growth</li>
@@ -62,115 +52,101 @@
       <li>Earlier roles: rewrote services from JBoss Fuse to Spring Boot, moved Backbase front ends to JavaScript and Vue, led platform readiness for the Passport engine launch, and served as team release manager</li>
     </ul>
   </div>
-  
   <div class="job">
     <div class="job-header">
       <div>
-        <div class="company">Sogeti</div>
-        <div class="role">Software Consultant</div>
+        <div class="company title">Sogeti</div>
+        <div class="role pr-meta">Software Consultant</div>
       </div>
-      <div class="dates">May 2016 - November 2017</div>
+      <div class="dates pr-meta">May 2016 to November 2017</div>
     </div>
-    <ul>
+    <ul class="body">
       <li><strong>GE Aviation:</strong> Collaborated with teams to design and implement web applications for efficient test data downloads; gained hands-on experience with Java, AngularJS, JavaScript, and jQuery; assisted in migrating services from JBoss Fuse to Spring Boot</li>
       <li><strong>Cintas:</strong> Developed, deployed, and supported Microsoft Surface tablet rollout to enhance workplace productivity; regularly imaged and deployed employee workstations</li>
     </ul>
   </div>
-  
   <div class="job">
     <div class="job-header">
       <div>
-        <div class="company">MedaCheck</div>
-        <div class="role">Software Engineer Co-Op</div>
+        <div class="company title">MedaCheck</div>
+        <div class="role pr-meta">Software Engineer Co-Op</div>
       </div>
-      <div class="dates">January 2015 - April 2016</div>
+      <div class="dates pr-meta">January 2015 to April 2016</div>
     </div>
-    <ul>
+    <ul class="body">
       <li>Released regular app updates with bug fixes, feature enhancements, and a full UI redesign</li>
-      <li>Led iOS development with an offshore team—defined requirements, managed workflows, and handled app store submission</li>
+      <li>Led iOS development with an offshore team: defined requirements, managed workflows, and handled app store submission</li>
       <li>Built automated test suites for MedaCheck's web platform and Android apps</li>
       <li>Implemented Android app features including autocomplete search, UI improvements, and legacy API support</li>
     </ul>
   </div>
-  
-  <h2>Scouting & Soccer Analysis</h2>
-  
+  <h2 class="pr-section">Scouting & Soccer Analysis</h2>
   <div class="job">
     <div class="job-header">
       <div>
-        <div class="company">Sports Interactive (SI)</div>
-        <div class="role">Assistant Researcher - MLS (Football Manager)</div>
+        <div class="company title">Sports Interactive (SI)</div>
+        <div class="role pr-meta">Assistant Researcher - MLS (Football Manager)</div>
       </div>
-      <div class="dates">January 2022 - Present</div>
+      <div class="dates pr-meta">January 2022 to Present</div>
     </div>
-    <ul>
+    <ul class="body">
       <li>Actively scout an MLS team, providing suggestions to player and team attributes that translate to game values</li>
       <li>Update all aspects of team values including player metadata, team metadata, fan metadata, playing styles, and contract details</li>
       <li>Develop deeper understanding of the MLS Salary Cap System</li>
     </ul>
   </div>
-  
   <div class="job">
     <div class="job-header">
       <div>
-        <div class="company">EA Sports</div>
-        <div class="role">Player Database Editor, EA Sports FC 26 (Contractor)</div>
+        <div class="company title">EA Sports</div>
+        <div class="role pr-meta">Player Database Editor, EA Sports FC 26 (Contractor)</div>
       </div>
-      <div class="dates">June 2025 - April 2026</div>
+      <div class="dates pr-meta">June 2025 to April 2026</div>
     </div>
-    <ul>
+    <ul class="body">
       <li>Reviewed player abilities and kept team data up to date</li>
       <li>Analyzed team shapes and tactics and translated them into EA Sports FC's system</li>
     </ul>
   </div>
-  
   <div class="job">
     <div class="job-header">
       <div>
-        <div class="company">Lexington Sporting Club</div>
-        <div class="role">Domestic Scout</div>
+        <div class="company title">Lexington Sporting Club</div>
+        <div class="role pr-meta">Domestic Scout</div>
       </div>
-      <div class="dates">May 2024 - March 2026</div>
+      <div class="dates pr-meta">May 2024 to March 2026</div>
     </div>
-    <ul>
+    <ul class="body">
       <li>Researched and reported on players, primarily in the USL Championship and MLS Next Pro</li>
       <li>Built comprehensive team depth charts for strategic planning</li>
     </ul>
   </div>
-  
-  <h2>Projects</h2>
-  
+  <h2 class="pr-section">Projects</h2>
   <div class="project">
-    <div class="project-name">Nuxt Material Icons</div>
-    <div class="tech-stack">Vue 3, Nuxt 3, Google Material Icons • Published January 2025</div>
-    <ul>
+    <div class="project-name title">Nuxt Material Icons</div>
+    <div class="tech-stack pr-meta">Vue 3, Nuxt 3, Google Material Icons • Published January 2025</div>
+    <ul class="body">
       <li>Developed a Nuxt 3 module providing simple integration of Google Material Icons in Nuxt 3 applications</li>
       <li>Published on NPM and available as open-source on GitHub</li>
     </ul>
   </div>
-  
-  <h2>Education &amp; Certifications</h2>
-  
+  <h2 class="pr-section">Education &amp; Certifications</h2>
   <div class="job">
     <div class="job-header">
       <div>
-        <div class="company">University of Cincinnati</div>
-        <div class="role">Information Technology, Software Development</div>
+        <div class="company title">University of Cincinnati</div>
+        <div class="role pr-meta">Information Technology, Software Development</div>
       </div>
-      <div class="dates">2010 - 2016</div>
+      <div class="dates pr-meta">2010 to 2016</div>
     </div>
-    <ul>
+    <ul class="body">
       <li>Certificate in Mobile Application Development</li>
-      <li>AFCAS Football Fundamentals &amp; Talent ID Course, Level 1 - Scouts Edition (November 2024)</li>
+      <li>AFCAS Football Fundamentals &amp; Talent ID Course, Level 1 to Scouts Edition (November 2024)</li>
     </ul>
   </div>
-  
-  <h2>Technical Skills</h2>
-  
-  <div style="font-size: 9.5px; margin-top: 8px;">
-    <strong>Languages & Frameworks:</strong> Vue.js (2 & 3), Nuxt 3, JavaScript, Java, AngularJS, jQuery, Spring Boot, Python<br>
-    <strong>Tools & Technologies:</strong> Vuetify, Design Systems, Component Architecture, Git, System Architecture, AWS<br>
-    <strong>Specializations:</strong> Front-End Architecture, UI/UX Development, Framework Migration, Technical Mentorship, AI Strategy
-  </div>
+  <h2 class="pr-section">Technical Skills</h2>
+  <div class="skills"><dl class="pr-spec"><div><dt>Languages &amp; Frameworks</dt><dd>Vue.js (2 &amp; 3), Nuxt 3, JavaScript, Java, AngularJS, jQuery, Spring Boot, Python</dd></div></dl><dl class="pr-spec"><div><dt>Tools &amp; Technologies</dt><dd>Vuetify, Design Systems, Component Architecture, Git, System Architecture, AWS</dd></div></dl><dl class="pr-spec"><div><dt>Specializations</dt><dd>Front-End Architecture, UI/UX Development, Framework Migration, Technical Mentorship, AI Strategy</dd></div></dl></div>
+  </main>
+</div>
 </body>
 </html>

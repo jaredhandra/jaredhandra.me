@@ -1,11 +1,11 @@
 ---
 name: verify-jaredhandra-me
-description: Verify the jaredhandra.me static site (index.html, resume_jared_handra.html, Dotdeck tokens/CSS) by serving it locally and driving it in a browser at several widths and both themes. Use after any change to HTML, style.css, or dotdeck/*.css.
+description: Verify the jaredhandra.me static site (index.html, resume_jared_handra.html, Printroom tokens/CSS) by serving it locally and driving it in a browser at several widths and both themes. Use after any change to HTML, style.css, or printroom/*.css.
 ---
 
 # Verify jaredhandra.me
 
-Plain static site: `index.html`, `resume_jared_handra.html`, `style.css`, `dotdeck/` (copied kit CSS, never hand-edit), `img/face.png`. No build, no deps, no tests. Surface = a browser. Fonts (Doto, Geist) load from Google Fonts; offline they fall back to monospace, so judge layout, not typography, when offline.
+Plain static site: `index.html`, `resume_jared_handra.html`, `style.css`, `printroom/` (copied kit CSS, never hand-edit), `img/face-halftone.png`. No build, no deps, no tests. Surface = a browser. Fonts (Schibsted Grotesk, EB Garamond) load from Google Fonts; offline they fall back to system fonts, so judge layout, not typography, when offline.
 
 ## Launch
 ```bash
@@ -17,11 +17,11 @@ Ready = script prints `ready http://127.0.0.1:8765/`. Teardown: `scripts/serve.s
 ```bash
 scripts/serve.sh doctor
 ```
-Read-only: checks the pid is ours and alive, and that `/`, `/resume_jared_handra.html`, `/style.css`, `/dotdeck/tokens.css`, `/dotdeck/dotdeck.css`, `/img/face.png` all return 200.
+Read-only: checks the pid is ours and alive, and that `/`, `/resume_jared_handra.html`, `/style.css`, `/printroom/tokens.css`, `/printroom/printroom.css`, `/img/face-halftone.png` all return 200.
 
 ## Drive
 Use the built-in browser (`mcp__Claude_Browser__*`): `navigate` to `http://127.0.0.1:8765/`, then `resize_window` (mobile 375, tablet 768, desktop), `javascript_tool` to force a theme (`document.documentElement.dataset.theme="light"|"dark"`), `computer screenshot`. Reset with `resize_window preset desktop` after.
-Stable handles: `.bar-nav a` (anchors `#work`, `#scouting`, `#details`, resume link), `.hero`, `.actions .dd-btn`, `.role` cards, `.facts`. Resume page: `.print-button`, `.job`, `h2`.
+Stable handles: `.bar-nav a` (anchors `#work`, `#scouting`, `#details`, resume link), `.hero`, `.actions .pr-btn`, `.role`, `.facts`. Resume page: `.print-button`, `.job`, `h2`.
 Run the checks listed in `features/`.
 
 ## Evidence
@@ -30,8 +30,8 @@ Save to `verify-evidence/` (repo root, untracked; gitignored): screenshots per w
 ## Cleanup
 `scripts/serve.sh stop`; `resize_window preset desktop`. Never delete `verify-evidence/`.
 
-## Design rules to check (Dotdeck)
-Colors only via tokens (no hex in `style.css`), type from `.display-*`/`.title`/`.body*`/`.meta`/`.label`, spacing `--space-*`, no emoji, no `signal` actor (no money action on this site).
+## Design rules to check (Printroom)
+Colours only via tokens (no hex in `style.css`), type from the kit classes (`.display`, `.reading`, `.title`, `.body`, `.label`, `.pr-meta`), spacing `--space-*`, no italics, no em/en dashes, one `.pr-btn-accent` per page, no restyled components in `style.css`, gaps listed in `PRINTROOM-GAPS.md`.
 ```bash
-grep -nE '#[0-9a-fA-F]{3,8}\b|\b(white|black)\b' style.css   # expect no output
+grep -nE '#[0-9a-fA-F]{3,8}\b|\b(white|black)\b|italic' style.css   # expect no output
 ```

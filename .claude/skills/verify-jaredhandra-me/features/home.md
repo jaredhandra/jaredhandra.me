@@ -10,7 +10,7 @@ Hero (photo, name, tags, 4 buttons), About, Work (3 roles), Scouting (3 roles), 
 Open `/`.
 
 ## Driving it with the browser pane
-Navigate, screenshot. `document.querySelectorAll('.role').length === 6`; `document.querySelectorAll('.facts > div').length === 3`; each nav anchor's target id exists; `img.face` has `naturalWidth > 0`.
+Navigate, screenshot. `document.querySelectorAll('.role').length === 6`; `document.querySelectorAll('.facts > dl').length === 3`; each nav anchor's target id exists; `.face img` has `naturalWidth > 0`.
 
 ## Gotchas
 Fonts need network; offline they fall back to monospace. The mailto button does nothing in the pane.
