@@ -1,11 +1,11 @@
 ---
 name: verify-jaredhandra-me
-description: Verify the jaredhandra.me static site (index.html, resume_jared_handra.html, Printroom tokens/CSS) by serving it locally and driving it in a browser at several widths and both themes. Use after any change to HTML, style.css, or printroom/*.css.
+description: Verify the jaredhandra.me static site (index.html, resume_jared_handra.html, Printroom tokens/CSS) by serving it locally and driving it in a browser at several widths and both themes. Use after any change to HTML, style.css, or kit/*.css.
 ---
 
 # Verify jaredhandra.me
 
-Plain static site: `index.html`, `resume_jared_handra.html`, `style.css`, `printroom/` (copied kit CSS, never hand-edit), `img/face-halftone.png`. No build, no deps, no tests. Surface = a browser. Fonts (Schibsted Grotesk, EB Garamond) load from Google Fonts; offline they fall back to system fonts, so judge layout, not typography, when offline.
+Plain static site: `index.html`, `resume_jared_handra.html`, `style.css`, `kit/` (copied kit CSS, never hand-edit), `img/face-halftone.png`. No build, no deps, no tests. Surface = a browser. Fonts (Schibsted Grotesk, EB Garamond) load from Google Fonts; offline they fall back to system fonts, so judge layout, not typography, when offline.
 
 ## Launch
 ```bash
@@ -17,11 +17,11 @@ Ready = script prints `ready http://127.0.0.1:8765/`. Teardown: `scripts/serve.s
 ```bash
 scripts/serve.sh doctor
 ```
-Read-only: checks the pid is ours and alive, and that `/`, `/resume_jared_handra.html`, `/style.css`, `/printroom/tokens.css`, `/printroom/printroom.css`, `/img/face-halftone.png` all return 200.
+Read-only: checks the pid is ours and alive, and that `/`, `/resume_jared_handra.html`, `/style.css`, `/kit/fonts.css`, `/kit/kit.css`, `/img/face-halftone.png` all return 200.
 
 ## Drive
 Use the built-in browser (`mcp__Claude_Browser__*`): `navigate` to `http://127.0.0.1:8765/`, then `resize_window` (mobile 375, tablet 768, desktop), `javascript_tool` to force a theme (`document.documentElement.dataset.theme="light"|"dark"`), `computer screenshot`. Reset with `resize_window preset desktop` after.
-Stable handles: `.bar-nav a` (anchors `#work`, `#scouting`, `#details`, resume link), `.hero`, `.actions .pr-btn`, `.role`, `.facts`. Resume page: `.print-button`, `.job`, `h2`.
+Stable handles: `.ui-topbar nav a` (anchors `#work`, `#scouting`, `#details`, resume link), `.hero`, `.actions .ui-btn`, `.role`, `.facts`. Resume page: `.ui-noprint button`, `.job`, `h2`.
 Run the checks listed in `features/`.
 
 ## Evidence
@@ -31,7 +31,7 @@ Save to `verify-evidence/` (repo root, untracked; gitignored): screenshots per w
 `scripts/serve.sh stop`; `resize_window preset desktop`. Never delete `verify-evidence/`.
 
 ## Design rules to check (Printroom)
-Colours only via tokens (no hex in `style.css`), type from the kit classes (`.display`, `.reading`, `.title`, `.body`, `.label`, `.pr-meta`), spacing `--space-*`, no italics, no em/en dashes, one `.pr-btn-accent` per page, no restyled components in `style.css`, gaps listed in `PRINTROOM-GAPS.md`.
+Colours only via tokens (no hex in `style.css`), type from the kit classes (`.ui-display`, `.reading`, `.ui-title`, `.ui-body`, `.ui-label`, `.ui-meta`), spacing `--space-*`, no italics, no em/en dashes, one `.ui-btn-accent` per page, no restyled components in `style.css`, gaps listed in `PRINTROOM-GAPS.md`.
 ```bash
 grep -nE '#[0-9a-fA-F]{3,8}\b|\b(white|black)\b|italic' style.css   # expect no output
 ```

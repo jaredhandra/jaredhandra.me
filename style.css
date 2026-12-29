@@ -1,9 +1,9 @@
-/* Page layout only. Colour, type and components come from printroom/. */
+/* Page layout only. Colour, type and components come from kit/. */
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+strong { font-weight: 500; }
 ul, ol, dl { margin: 0; padding: 0; list-style: none; }
-
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-6); max-width: 960px; margin: 0 auto; padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--line); }
-.bar a { display: inline-flex; align-items: center; min-height: var(--control); text-decoration: none; }
-.bar-nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+.reading { font: var(--font-field); }
 
 .page { display: grid; gap: var(--space-8); max-width: 960px; margin: 0 auto; padding: var(--space-12) var(--space-4); }
 
@@ -13,55 +13,34 @@ ul, ol, dl { margin: 0; padding: 0; list-style: none; }
 .face { width: 216px; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
-.role { display: grid; gap: var(--space-2); margin-bottom: var(--space-8); }
-.role header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-4); }
+article.role { display: grid; gap: var(--space-2); margin-bottom: var(--space-8); }
 .role ul, .job ul { display: grid; gap: var(--space-2); padding-left: 1.1em; list-style: disc; max-width: 70ch; }
-.role .pr-thread { max-width: 440px; margin-top: var(--space-2); }
+.role .ui-thread { max-width: 440px; margin-top: var(--space-2); }
 
 .facts { display: grid; gap: var(--space-2); }
 
 .foot { padding: var(--space-6) var(--space-4) var(--space-12); text-align: center; }
 
 /* resume */
-.resume .page { grid-template-columns: 232px minmax(0, 1fr); gap: var(--space-16); max-width: 1040px; }
-.resume .who { position: sticky; top: var(--space-12); align-self: start; display: grid; gap: var(--space-4); justify-items: start; }
-.resume .face { width: 100%; }
 .contact { overflow-wrap: anywhere; }
 .summary { max-width: 66ch; }
 .job { padding: var(--space-4) 0; }
-.job-header { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); }
-.dates { flex: none; }
-.job .pr-thread { margin-top: var(--space-3); max-width: 440px; }
+.job .ui-thread { margin-top: var(--space-3); max-width: 440px; }
 .job ul { margin-top: var(--space-3); }
 .skills { display: grid; gap: var(--space-2); }
 
 @media screen and (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: var(--space-4); }
-  .face, .resume .face { width: 124px; }
-  .resume .page { grid-template-columns: 1fr; gap: var(--space-8); padding-top: var(--space-6); }
-  .resume .who { position: static; }
-  .job-header { flex-direction: column; gap: 0; }
+  .face { width: 124px; }
 }
 
 @media print {
   @page { size: letter; margin: .5in; }
-  body { font-size: 9.5pt; line-height: 1.35; }
-  .no-print, .face { display: none; }
-  .resume .page { display: block; max-width: none; padding: 0; }
-  .resume .who { position: static; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 6pt; border-bottom: 1px solid var(--line-strong); }
-  .resume h1 { font-size: 26pt; line-height: 28pt; }
-  .contact { text-align: right; font-size: 9pt; line-height: 1.4; }
-  .summary { margin-top: 9pt; font-size: 10.5pt; line-height: 1.4; }
-  .pr-section { margin: 11pt 0 3pt; font-size: 14pt; line-height: 17pt; break-after: avoid; }
-  .job { padding: 4pt 0; }
-  .job-header { break-inside: avoid; break-after: avoid; }
-  .company { font-size: 10.5pt; line-height: 1.3; }
-  .role, .dates, .tech-stack, .pr-thread time { font-size: 8.5pt; line-height: 1.35; }
-  .job ul { margin-top: 3pt; max-width: none; gap: 1pt; font-size: 9.5pt; line-height: 1.35; }
-  .job .pr-thread { margin-top: 3pt; max-width: 330pt; }
-  .pr-thread li { display: block; padding-bottom: 1pt; }
-  .pr-thread li > * { display: inline; }
-  .pr-thread li > span::after { content: " · "; }
+  .resume .contact { text-align: right; font-size: 9pt; }
+  .summary { font-size: 10.5pt; line-height: 1.4; }
+  .job { padding: 4pt 0; break-inside: avoid; }
+  .job ul { margin-top: 3pt; max-width: none; gap: 1pt; }
+  .job .ui-thread { margin-top: 3pt; max-width: 330pt; }
   .skills { gap: 0; }
-  .skills dd, .skills dt { font-size: 9pt; }
+  .skills dd { font-size: 9pt; }
 }

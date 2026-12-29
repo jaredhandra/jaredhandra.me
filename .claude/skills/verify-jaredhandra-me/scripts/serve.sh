@@ -18,7 +18,7 @@ case "${1:-}" in
   doctor)
     [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null || { echo "FAIL not running (run start)"; exit 1; }
     bad=0
-    for p in / /resume_jared_handra.html /style.css /printroom/tokens.css /printroom/printroom.css /img/face-halftone.png; do
+    for p in / /resume_jared_handra.html /style.css /kit/fonts.css /kit/kit.css /img/face-halftone.png; do
       c=$(curl -s -o /dev/null -w '%{http_code}' "$URL$p"); echo "$c $p"; [ "$c" = 200 ] || bad=1
     done
     [ $bad = 0 ] && echo OK || { echo FAIL; exit 1; } ;;

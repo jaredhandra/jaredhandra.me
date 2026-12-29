@@ -1,5 +1,7 @@
 # Printroom gaps found while adopting the kit
 
+The site now uses the generated Workbench kit in `kit/` (`node tools/make-kit.mjs <folder> --looks printroom` there; copy `kit.css`, `fonts.css` and `.design-kit`). Gaps 1, 2, 3, 6 and 8 are closed by `.ui-print`, `.ui-doc`, `.ui-entry`, `.ui-thread` and `.ui-topbar`, and their workarounds are gone. The rest are open.
+
 What this site needed that the kit (`133792c`) lacks, and the workaround in `style.css`.
 
 1. **Print type scale for a dense one-page document.** Kit print rules only swap colours. A two-page resume needs smaller text (9 to 14pt) than the 13 to 52px screen scale. Workaround: pt sizes for `.resume` inside `@media print` in `style.css`, plus `@page` size and margins. Suggest: a `.pr-print` or `.pr-doc` mode, or a documented print scale.

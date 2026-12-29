@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-look="printroom" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Jared Handra, Software Engineer in Cincinnati, Ohio">
   <title>Jared Handra</title>
-  <link rel="stylesheet" href="./printroom/tokens.css">
-  <link rel="stylesheet" href="./printroom/printroom.css">
+  <link rel="stylesheet" href="./kit/fonts.css">
+  <link rel="stylesheet" href="./kit/kit.css">
   <link rel="stylesheet" href="./style.css">
   <script>
     (function () {
@@ -16,53 +16,53 @@
     })();
   </script>
 </head>
-<body>
-  <header class="bar">
-    <a class="label bar-mark" href="./">jaredhandra.me</a>
-    <nav class="bar-nav" aria-label="Sections">
-      <a class="label" href="#work">Work</a>
-      <a class="label" href="#scouting">Scouting</a>
-      <a class="label" href="#details">Details</a>
-      <a class="label" href="./resume_jared_handra.html">Resume</a>
+<body class="ui-print">
+  <header class="ui-topbar">
+    <a class="ui-label" href="./">jaredhandra.me</a>
+    <nav aria-label="Sections">
+      <a class="ui-label" href="#work">Work</a>
+      <a class="ui-label" href="#scouting">Scouting</a>
+      <a class="ui-label" href="#details">Details</a>
+      <a class="ui-label" href="./resume_jared_handra.html">Resume</a>
     </nav>
   </header>
 
   <main class="page">
     <section class="hero">
-      <figure class="pr-plate face"><img src="./img/face-halftone.png" alt="Halftone portrait of Jared Handra" width="216" height="216"></figure>
+      <figure class="ui-plate face ui-noprint"><img src="./img/face-halftone.png" alt="Halftone portrait of Jared Handra" width="216" height="216"></figure>
       <div class="hero-text">
-        <h1 class="display">Jared Handra</h1>
+        <h1 class="ui-display">Jared Handra</h1>
         <p class="reading">Senior Staff Data &amp; Information Architect at GE Aerospace. I build front-end systems, and I scout soccer players on the side.</p>
-        <p class="pr-meta">GE Aerospace · Football Manager · Cincinnati, OH</p>
+        <p class="ui-meta">GE Aerospace · Football Manager · Cincinnati, OH</p>
         <div class="actions">
-          <a class="pr-btn pr-btn-accent" href="mailto:jared.handra@gmail.com">Send message</a>
-          <a class="pr-btn" href="./resume_jared_handra.html">Resume</a>
-          <a class="pr-btn" href="https://github.com/jaredhandra">GitHub</a>
-          <a class="pr-btn" href="https://www.linkedin.com/in/jaredhandra/">LinkedIn</a>
+          <a class="ui-btn ui-btn-accent" href="mailto:jared.handra@gmail.com">Send message</a>
+          <a class="ui-btn" href="./resume_jared_handra.html">Resume</a>
+          <a class="ui-btn" href="https://github.com/jaredhandra">GitHub</a>
+          <a class="ui-btn" href="https://www.linkedin.com/in/jaredhandra/">LinkedIn</a>
         </div>
       </div>
     </section>
 
     <section>
-      <h2 class="pr-section">About</h2>
-      <div class="pr-prose"><p>Before my current role I spent years at GE Aerospace building Vue web applications. Outside of work I do soccer research for Football Manager, and I've scouted for Lexington Sporting Club and edited player data for EA Sports FC.</p></div>
+      <h2 class="ui-section">About</h2>
+      <div class="ui-prose"><p>Before my current role I spent years at GE Aerospace building Vue web applications. Outside of work I do soccer research for Football Manager, and I've scouted for Lexington Sporting Club and edited player data for EA Sports FC.</p></div>
     </section>
 
     <section id="work" class="group">
-      <h2 class="pr-section">Work</h2>
+      <h2 class="ui-section">Work</h2>
 
       <article class="role">
-        <header>
-          <h3 class="title">GE Aerospace</h3>
-          <span class="pr-meta">2017 to now</span>
+        <header class="ui-entry">
+          <h3 class="ui-title">GE Aerospace</h3>
+          <span class="ui-meta">2017 to now</span>
         </header>
-        <ol class="pr-thread">
+        <ol class="ui-thread">
           <li><span>Senior Staff Data &amp; Information Architect</span><time>2026 to now</time></li>
           <li><span>Staff Software Engineer</span><time>2022 to 2026</time></li>
           <li><span>Senior Software Engineer</span><time>2019 to 2022</time></li>
           <li><span>Software Engineer</span><time>2017 to 2019</time></li>
         </ol>
-        <ul class="body">
+        <ul class="ui-body">
           <li>Design and develop modern Vue.js applications for customer-facing platforms, working closely with UX and business teams.</li>
           <li>Lead front-end architecture efforts, including shared component systems and migrations from legacy jQuery and Vue 2 to modern stacks.</li>
           <li>Mentor new team members and conduct technical interviews.</li>
@@ -76,24 +76,24 @@
       </article>
 
       <article class="role">
-        <header>
-          <h3 class="title">Sogeti</h3>
-          <span class="pr-meta">2016 to 2017</span>
+        <header class="ui-entry">
+          <h3 class="ui-title">Sogeti</h3>
+          <span class="ui-meta">2016 to 2017</span>
         </header>
-        <p class="pr-meta">Software Consultant</p>
-        <ul class="body">
+        <p class="ui-meta">Software Consultant</p>
+        <ul class="ui-body">
           <li>GE Aviation: built a web app for downloading test data with Java, AngularJS, and jQuery, and helped migrate services from JBoss Fuse to Spring Boot.</li>
           <li>Cintas: developed, deployed, and supported a Microsoft Surface tablet rollout, and imaged employee workstations.</li>
         </ul>
       </article>
 
       <article class="role">
-        <header>
-          <h3 class="title">MedaCheck</h3>
-          <span class="pr-meta">2015 to 2016</span>
+        <header class="ui-entry">
+          <h3 class="ui-title">MedaCheck</h3>
+          <span class="ui-meta">2015 to 2016</span>
         </header>
-        <p class="pr-meta">Software Engineer Co-Op</p>
-        <ul class="body">
+        <p class="ui-meta">Software Engineer Co-Op</p>
+        <ul class="ui-body">
           <li>Shipped regular app updates, including a full UI redesign.</li>
           <li>Led iOS development with an offshore team, from requirements through App Store submission.</li>
           <li>Built automated test suites for the web platform and Android apps.</li>
@@ -103,39 +103,39 @@
     </section>
 
     <section id="scouting" class="group">
-      <h2 class="pr-section">Scouting</h2>
+      <h2 class="ui-section">Scouting</h2>
 
       <article class="role">
-        <header>
-          <h3 class="title">Sports Interactive</h3>
-          <span class="pr-meta">2022 to now</span>
+        <header class="ui-entry">
+          <h3 class="ui-title">Sports Interactive</h3>
+          <span class="ui-meta">2022 to now</span>
         </header>
-        <p class="pr-meta">Assistant Researcher, MLS (Football Manager)</p>
-        <ul class="body">
+        <p class="ui-meta">Assistant Researcher, MLS (Football Manager)</p>
+        <ul class="ui-body">
           <li>Scout an MLS team and suggest the player and team attributes that become in-game values.</li>
           <li>Maintain player, team, and fan metadata, playing styles, and contract details.</li>
         </ul>
       </article>
 
       <article class="role">
-        <header>
-          <h3 class="title">EA Sports</h3>
-          <span class="pr-meta">2025 to 2026</span>
+        <header class="ui-entry">
+          <h3 class="ui-title">EA Sports</h3>
+          <span class="ui-meta">2025 to 2026</span>
         </header>
-        <p class="pr-meta">Player Database Editor, EA Sports FC 26 (contract)</p>
-        <ul class="body">
+        <p class="ui-meta">Player Database Editor, EA Sports FC 26 (contract)</p>
+        <ul class="ui-body">
           <li>Reviewed player abilities and kept team data up to date.</li>
           <li>Analyzed team shapes and tactics and translated them into EA Sports FC's system.</li>
         </ul>
       </article>
 
       <article class="role">
-        <header>
-          <h3 class="title">Lexington Sporting Club</h3>
-          <span class="pr-meta">2024 to 2026</span>
+        <header class="ui-entry">
+          <h3 class="ui-title">Lexington Sporting Club</h3>
+          <span class="ui-meta">2024 to 2026</span>
         </header>
-        <p class="pr-meta">Domestic Scout</p>
-        <ul class="body">
+        <p class="ui-meta">Domestic Scout</p>
+        <ul class="ui-body">
           <li>Researched and wrote reports on players, mainly in the USL Championship and MLS Next Pro.</li>
           <li>Built team depth charts.</li>
         </ul>
@@ -143,15 +143,15 @@
     </section>
 
     <section id="details" class="group">
-      <h2 class="pr-section">Details</h2>
+      <h2 class="ui-section">Details</h2>
       <div class="facts">
-        <dl class="pr-spec"><div><dt>Education</dt><dd class="body">University of Cincinnati, Information Technology · 2010 to 2016</dd></div></dl>
-        <dl class="pr-spec"><div><dt>Cert</dt><dd class="body">AFCAS Football Fundamentals &amp; Talent ID, Level 1 · 2024</dd></div></dl>
-        <dl class="pr-spec"><div><dt>Project</dt><dd class="body">Nuxt Material Icons, a Nuxt 3 module for Google Material Icons · <a href="https://www.npmjs.com/package/nuxt-material-icons">npm</a> · <a href="https://github.com/jaredhandra/nuxt-material-icons">source</a></dd></div></dl>
+        <dl class="ui-spec"><div><dt>Education</dt><dd class="ui-body">University of Cincinnati, Information Technology · 2010 to 2016</dd></div></dl>
+        <dl class="ui-spec"><div><dt>Cert</dt><dd class="ui-body">AFCAS Football Fundamentals &amp; Talent ID, Level 1 · 2024</dd></div></dl>
+        <dl class="ui-spec"><div><dt>Project</dt><dd class="ui-body">Nuxt Material Icons, a Nuxt 3 module for Google Material Icons · <a href="https://www.npmjs.com/package/nuxt-material-icons">npm</a> · <a href="https://github.com/jaredhandra/nuxt-material-icons">source</a></dd></div></dl>
       </div>
     </section>
   </main>
 
-  <footer class="foot pr-meta">Last updated December 2026</footer>
+  <footer class="foot ui-meta">Last updated December 2026</footer>
 </body>
 </html>
