@@ -1,0 +1,9 @@
+{
+  "name": "jaredhandra",
+  // Nothing to build: only the files the pages use are published.
+  "deploy": {
+    "install": "true",
+    "build": "rm -rf dist && mkdir -p dist/img dist/kit && cp index.html resume_jared_handra.html style.css dist/ && cp kit/*.css dist/kit/ && cp img/face-halftone.png dist/img/",
+    "output_directory": "dist"
+  }
+}
