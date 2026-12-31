@@ -80,6 +80,14 @@
 .ui-field :is(input, textarea)::placeholder { color: var(--ink-soft); }
 .ui-field :is(input, textarea):disabled, .ui-field[data-disabled] .ui-select-btn { opacity: .45; cursor: default; }
 .ui-field [aria-invalid="true"], .ui-select[data-invalid] .ui-select-btn { border-color: var(--danger); border-width: 2px; }
+/* A native select, for a form with no script. The one inside .ui-select is React Aria's own, and hidden. The arrow is two gradient strokes.
+   It may be narrower than its longest option, and the open list has colours of its own where the system draws none. */
+.ui-field:where(:not(.ui-select)) select { appearance: none; min-width: 0; min-height: var(--control); padding: 0 var(--space-8) 0 var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-field); background-color: var(--field-bg); color: var(--ink); font: var(--font-field); letter-spacing: normal; text-overflow: ellipsis; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent calc(50% - .75px), currentColor 0, currentColor calc(50% + .75px), transparent 0), linear-gradient(135deg, transparent calc(50% - .75px), currentColor 0, currentColor calc(50% + .75px), transparent 0);
+  background-position: right 18px center, right var(--space-3) center; background-size: 6px 6px; background-repeat: no-repeat; }
+.ui-field:where(:not(.ui-select)) select:where(:hover:not(:disabled, [aria-invalid="true"])) { border-color: var(--ink); }
+.ui-field:where(:not(.ui-select)) select:disabled { opacity: .45; cursor: default; }
+.ui-field:where(:not(.ui-select)) option { background: var(--bg); color: var(--ink); }
 .ui-select-btn { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; cursor: pointer; }
 .ui-select-btn [data-placeholder] { color: var(--ink-soft); }
 .ui-select-arrow { width: 8px; height: 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translate(-2px, -2px); flex: none; }
@@ -195,7 +203,10 @@ svg.ui-icon:where([width="24"]) { width: var(--icon-lg); height: var(--icon-lg);
 .ui-pick[data-selected] .ui-plate { outline: 2px solid var(--ink); outline-offset: 2px; }
 .ui-pick figcaption .ui-open { margin: auto; text-align: center; }
 .ui-pick .ui-open::after { content: ""; position: absolute; inset: 0; }
-.ui-pick[aria-current] .ui-open { text-decoration: underline; text-underline-offset: 3px; }
+.ui-pick a:where(.ui-open) { text-decoration: none; }
+.ui-pick-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.ui-pick-actions > form { margin: 0; }
+.ui-pick[aria-current] .ui-open, .ui-pick .ui-open[aria-current] { text-decoration: underline; text-underline-offset: 3px; }
 .ui-pick .ui-check { min-height: 0; font: inherit; }
 @media (pointer: coarse) { .ui-pick .ui-check { min-height: var(--control); } }
 .ui-gallery-ratio .ui-art { aspect-ratio: var(--ui-ratio); }
@@ -223,6 +234,12 @@ svg.ui-icon:where([width="24"]) { width: var(--icon-lg); height: var(--icon-lg);
 /* Panel: one group of related things inside one edge. */
 .ui-panel { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-field); background: var(--surface); }
 .ui-panel > :where(h1, h2, h3, p) { margin: 0; }
+
+/* Notice: one line in the page after an action. As a Field's error, a failure has a mark as well as its colour. */
+.ui-notice { margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-field); background: var(--surface); color: var(--ink); font: var(--type-body); overflow-wrap: anywhere; }
+.ui-notice :where(a) { color: inherit; }
+.ui-notice-error { border-color: var(--danger); color: var(--danger); }
+.ui-notice-error::before { content: "! " / ""; }
 
 /* Toast: one inverted bar above the bottom edge. */
 .ui-toasts { position: fixed; inset: auto var(--space-4) var(--space-16); display: grid; justify-items: center; pointer-events: none; z-index: 10; }
@@ -372,10 +389,25 @@ html:has(.ui-topbar) { scroll-padding-top: calc(var(--control) + var(--space-6))
 /* With nothing to focus inside, the sheet itself takes focus and shows it. */
 .ui-sheet:has(> .ui-sheet-body:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 .ui-sheet-body .ui-plate { display: block; max-width: 112px; margin-inline: auto; }
-.ui-sheet[data-position="right"] { max-width: 380px; height: 100%; max-height: none; border-top: 0; border-left: 1px solid var(--line-strong); border-radius: 0; }
+.ui-sheet[data-position="right"]:where(:not(dialog)) { max-width: 380px; height: 100%; max-height: none; border-top: 0; border-left: 1px solid var(--line-strong); border-radius: 0; }
 /* Docked: a column beside the screen, sharing its height. */
-.ui-sheet.ui-sheet-docked { flex: none; width: min(300px, 50%); min-height: 0; border-left-color: var(--line); }
+.ui-sheet.ui-sheet-docked:where(:not(dialog)) { flex: none; width: min(300px, 50%); min-height: 0; border-left-color: var(--line); }
 .ui-sheet-docked > .ui-sheet-body { flex: 1; }
+/* The same looks on a native <dialog>, for a page with no React. Sent open by a server it is not modal: no backdrop, but in the same place. */
+dialog.ui-sheet, dialog.ui-dialog { position: fixed; inset: 0; z-index: 20; padding: 0; }
+dialog.ui-sheet { margin: auto auto 0; border: solid var(--line-strong); border-width: 1px 0 0; overflow: hidden; }
+dialog.ui-dialog { max-height: 85dvh; margin: auto; overflow: auto; }
+dialog.ui-sheet:not([open]), dialog.ui-dialog:not([open]) { display: none; }
+dialog.ui-sheet::backdrop, dialog.ui-dialog::backdrop { background: var(--scrim); }
+html:has(dialog.ui-sheet:modal, dialog.ui-dialog:modal) { overflow: hidden; }
+@media (min-width: 600px) {
+  dialog.ui-sheet[data-position="right"] { max-width: 380px; height: 100dvh; max-height: none; margin: 0 0 0 auto; border-width: 0 0 0 1px; border-radius: 0; }
+}
+/* Docked is for show(), from 1200px: a pane at the right, and the page keeps clear of it. Opened with showModal() it is a sheet at any width. */
+@media (min-width: 1200px) {
+  dialog.ui-sheet.ui-sheet-docked:not(:modal) { z-index: 3; width: 360px; height: 100dvh; max-height: none; margin: 0 0 0 auto; border-width: 0 0 0 1px; border-color: var(--line); border-radius: 0; }
+  .ui-page:has(dialog.ui-sheet-docked[open]:not(:modal)) { grid-template-columns: 200px minmax(0, 1fr) 360px; }
+}
 
 /* BulkBar: a raised strip under a list. Key hints are announced; a look may draw them. */
 .ui-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-top: 1px solid var(--line-strong); background: var(--surface-raised); }
@@ -461,19 +493,35 @@ html:has(.ui-topbar) { scroll-padding-top: calc(var(--control) + var(--space-6))
 
 /* TabBar, NavRail, Sidebar */
 .ui-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--line); background: var(--bg); }
-.ui-tabs button { min-height: var(--control-lg); padding: var(--space-3) var(--space-1); border: 0; border-top: 2px solid transparent; background: transparent; color: var(--ink-soft); font: var(--font-caption); letter-spacing: var(--label-tracking); text-transform: var(--label-case); text-align: center; cursor: pointer; }
-.ui-tabs button:where(:hover) { color: var(--ink); }
-.ui-tabs button[aria-current] { border-top-color: var(--ink); color: var(--ink); }
+.ui-tabs > button, .ui-tabs > a:where(.ui-nav-link) { min-height: var(--control-lg); padding: var(--space-3) var(--space-1); border: 0; border-top: 2px solid transparent; background: transparent; color: var(--ink-soft); font: var(--font-caption); letter-spacing: var(--label-tracking); text-transform: var(--label-case); text-align: center; cursor: pointer; }
+.ui-tabs > button:where(:hover), .ui-tabs > a:where(.ui-nav-link):where(:hover) { color: var(--ink); }
+.ui-tabs > button[aria-current], .ui-tabs > a:where(.ui-nav-link)[aria-current] { border-top-color: var(--ink); color: var(--ink); }
 .ui-side, .ui-rail { min-height: 0; overflow: auto; padding: var(--space-4) var(--space-2); border-right: 1px solid var(--line); }
 .ui-side-head, .ui-rail-top { padding: 0 var(--space-2) var(--space-4); }
 :where(.ui-side) > .ui-filters { margin-top: var(--space-6); }
 .ui-side-section { margin-top: var(--space-6); }
 .ui-side-section > .ui-meta { padding: 0 var(--space-2) var(--space-1); }
 .ui-rail { display: flex; flex-direction: column; gap: var(--space-1); }
-.ui-rail button { display: grid; justify-items: center; min-height: 44px; padding: var(--space-2) var(--space-1); border: 0; border-radius: var(--radius-field); background: transparent; color: var(--ink-soft); font: var(--font-caption); letter-spacing: var(--label-tracking); text-transform: var(--label-case); cursor: pointer; }
-.ui-rail button:hover, .ui-rail button[aria-current] { background: var(--surface-raised); color: var(--ink); }
+.ui-rail > button, .ui-rail-top button, .ui-rail > a:where(.ui-nav-link) { display: grid; justify-items: center; min-height: 44px; padding: var(--space-2) var(--space-1); border: 0; border-radius: var(--radius-field); background: transparent; color: var(--ink-soft); font: var(--font-caption); letter-spacing: var(--label-tracking); text-transform: var(--label-case); cursor: pointer; }
+.ui-rail > button:hover, .ui-rail-top button:hover, .ui-rail > a:where(.ui-nav-link):hover, .ui-rail > button[aria-current], .ui-rail-top button[aria-current], .ui-rail > a:where(.ui-nav-link)[aria-current] { background: var(--surface-raised); color: var(--ink); }
 .ui-nav-label { display: inline-flex; align-items: center; gap: var(--space-2); }
 .ui-rail .ui-nav-label, .ui-tabs .ui-nav-label { flex-direction: column; gap: var(--space-1); }
+/* An anchor lays its label out as a button does. */
+:where(.ui-nav-link) { text-decoration: none; }
+:where(.ui-tabs > .ui-nav-link) { display: block; align-content: center; }
+:where(.ui-rail > .ui-nav-link) { align-content: center; }
+.ui-side-group + .ui-side-group { margin-top: var(--space-6); }
+.ui-side-group > .ui-meta { padding: 0 var(--space-2) var(--space-1); }
+/* What More opens: a native popover drawn as the bottom sheet. */
+.ui-more { position: fixed; inset: auto 0 0; box-sizing: border-box; width: 100%; max-width: 480px; max-height: 85dvh; margin: 0 auto; padding: var(--space-4); overflow: auto; border: 0; border-top: 1px solid var(--line-strong); border-radius: var(--radius-frame) var(--radius-frame) 0 0; background: var(--bg); color: var(--ink); text-align: left; }
+.ui-more::backdrop { background: var(--scrim); }
+.ui-more-close { display: flex; justify-content: flex-end; }
+.ui-more-group { margin-bottom: var(--space-4); }
+.ui-more-group > .ui-meta { padding: 0 var(--space-2) var(--space-1); }
+.ui-more ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.ui-more li > button, .ui-more li > a:where(.ui-nav-link) { display: grid; align-content: start; justify-content: center; justify-items: center; width: 100%; height: 100%; min-height: var(--control-lg); padding: var(--space-2) var(--space-1); border: 0; border-radius: var(--radius-field); background: transparent; color: var(--ink-soft); font: var(--font-caption); letter-spacing: var(--label-tracking); text-transform: var(--label-case); text-align: center; cursor: pointer; }
+.ui-more li > button:is(:hover, [aria-current]), .ui-more li > a:where(.ui-nav-link):is(:hover, [aria-current]) { background: var(--surface-raised); color: var(--ink); }
+.ui-more .ui-nav-label { flex-direction: column; gap: var(--space-1); }
 /* Sidebar's list: Tree's item styling on plain nested lists, with the elbows drawn on the rows. */
 .ui-side .ui-tree-item { width: 100%; }
 .ui-side .ui-tree ul { margin: 0 0 0 var(--space-3); padding: 0; list-style: none; }
@@ -481,6 +529,48 @@ html:has(.ui-topbar) { scroll-padding-top: calc(var(--control) + var(--space-6))
 .ui-side .ui-tree ul li::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; border-left: 1px solid var(--line-strong); }
 .ui-side .ui-tree ul li:last-child::before { bottom: auto; height: calc(var(--control-sm) / 2); }
 .ui-side .ui-tree ul li::after { content: ""; position: absolute; top: calc(var(--control-sm) / 2 - 1px); left: 0; width: 7px; border-top: 1px solid var(--line-strong); }
+
+/* PageHeader, for a page that scrolls as a whole. The title row is pinned and the rows under it scroll away. With page-header.mjs
+   (data-live), which measures it, all of it is pinned from 600px, and on a phone the rows come back on the first scroll up. */
+.ui-pagehead { display: contents; }
+.ui-pagehead-row { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-block: var(--space-4) var(--space-2); background: var(--bg); }
+.ui-pagehead-title { flex: 1 1 200px; min-width: 0; margin: 0; }
+.ui-pagehead-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ui-pagehead-tools { padding-block: var(--space-1) var(--space-3); background: var(--bg); }
+@media (min-width: 600px) {
+  .ui-pagehead[data-live] { display: block; position: sticky; top: 0; z-index: 3; background: var(--bg); }
+  .ui-pagehead[data-live] > .ui-pagehead-row { position: static; }
+}
+@media (max-width: 599.98px) {
+  .ui-pagehead[data-live] > .ui-pagehead-tools { position: sticky; top: calc(var(--ui-tools-pin, 0px) + var(--ui-tools-off, 0px)); z-index: 2; }
+}
+/* What is under the header lands clear of it, by its own margin: padding on the page would also scroll it for a control in the
+   header. Before the script has measured it, the height of a title row. */
+:where(.ui-pagehead ~ *, .ui-pagehead ~ * *) { scroll-margin-top: calc(var(--ui-tools-pin, var(--control) + var(--space-6)) + var(--ui-tools-shown, 0px)); }
+
+/* PageShell: the page scrolls, the navigation stays, and the width alone picks it. */
+.ui-page { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: 100dvh; background: var(--bg); color: var(--ink); }
+.ui-page-main { min-width: 0; padding: 0 var(--space-4) var(--space-8); }
+.ui-page > :is(.ui-side, .ui-rail) { display: none; position: sticky; top: 0; box-sizing: border-box; height: 100dvh; }
+.ui-page > .ui-tabs { position: sticky; bottom: 0; z-index: 4; }
+.ui-page > .ui-side > :last-child:not(.ui-tree, .ui-side-group) { margin-top: var(--space-6); padding-inline: var(--space-2); }
+:where(.ui-page-main *) { scroll-margin-bottom: calc(2 * var(--control-lg)); }
+@media (min-width: 600px) {
+  .ui-page { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: 1fr; }
+  .ui-page > .ui-rail { display: flex; }
+  .ui-page > .ui-tabs { display: none; }
+  :where(.ui-page-main *) { scroll-margin-bottom: 0; }
+}
+@media (min-width: 1200px) {
+  .ui-page { grid-template-columns: 200px minmax(0, 1fr); }
+  .ui-page > .ui-side { display: block; }
+  .ui-page > .ui-rail { display: none; }
+  .ui-page-main { padding-inline: var(--space-6); }
+}
+/* A dialog scrolls by itself, with nothing of the page pinned over it. */
+:where(dialog *) { scroll-margin-block: 0; }
+@media print { .ui-page { display: block; } .ui-page > :is(.ui-side, .ui-rail, .ui-tabs) { display: none; } }
+@media print { .ui-pagehead, .ui-pagehead-row, .ui-pagehead > .ui-pagehead-tools { position: static !important; } }
 
 /* AppShell. The frame is framed on the mat from 600px and edge to edge under it. The content is a query container: a wide Table column drops by the room it has, not the screen's. */
 .ui-shell { height: 100%; min-height: 0; padding: var(--space-6); background: var(--surface-raised); }
